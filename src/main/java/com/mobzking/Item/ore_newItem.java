@@ -11,15 +11,20 @@ import net.minecraftforge.fml.common.Mod;
 public class ore_newItem {
     @SubscribeEvent
     public static void ore_newItem(LootTableLoadEvent event) {
-        System.out.print("チョワヨ");
         String name = event.getName().toString();
         // 鉱石系だけ対象
         if (name.contains("ore")) {
-            int i = (int)(Math.random() * 250) + 1;
+            int i = (int)(Math.random() * 500) + 1;
             if (i == 1) {
-                System.out.println("スピキをイジメヌんで");
                 LootPool pool = LootPool.lootPool()
                         .add(LootItem.lootTableItem(Item_registry.NEWLIFE.get()))
+                        .setRolls(ConstantValue.exactly(1))
+                        .build();
+                event.getTable().addPool(pool);
+            }
+            if (i == 2) {
+                LootPool pool = LootPool.lootPool()
+                        .add(LootItem.lootTableItem(Item_registry.NEWARMOR.get()))
                         .setRolls(ConstantValue.exactly(1))
                         .build();
 

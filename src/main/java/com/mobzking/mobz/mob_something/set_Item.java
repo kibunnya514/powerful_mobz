@@ -22,7 +22,8 @@ public class set_Item {
             if(!(mobitem_set instanceof Monster)) return;
             int sokoage = 0;
             long day = time_day.getLevelData().getGameTime() / 24000L;
-            long mob_armoradd = (long) (day*0.8);//序盤は今日装備の確率
+            int enhancedmore = (int)day/20;
+            long mob_armoradd = (long) (day*0.6);//序盤は強装備の確率を下げたいなぁ…って
             if (mob_armoradd >= 100) {
                 sokoage = (int) (mob_armoradd - 100) / 5 + 5;//時間経過で革装備などの低ランク装備が出にくくなる
             }
@@ -151,7 +152,7 @@ public class set_Item {
             TF = mobitem_set.getRandom().nextInt(3);
             int level;
             if (TF == 0 && !mainhand_en.isEmpty()) {
-                number = mobitem_set.getRandom().nextInt(8) + 1;
+                number = mobitem_set.getRandom().nextInt(8+enhancedmore) + 1;
 
                 for (int i = 0; i < number; ++i) {
                     which = mobitem_set.getRandom().nextInt(100) + 1;
@@ -178,7 +179,7 @@ public class set_Item {
 
             TF = mobitem_set.getRandom().nextInt(3);
             if (TF == 0 && !helmet_en.isEmpty()) {
-                number = mobitem_set.getRandom().nextInt(8) + 1;
+                number = mobitem_set.getRandom().nextInt(8+enhancedmore) + 1;
 
                 for (int i = 0; i < number; ++i) {
                     which = mobitem_set.getRandom().nextInt(100) + 1;
@@ -205,7 +206,7 @@ public class set_Item {
 
             TF = mobitem_set.getRandom().nextInt(3);
             if (TF == 0 && !chest_en.isEmpty()) {
-                number = mobitem_set.getRandom().nextInt(8) + 1;
+                number = mobitem_set.getRandom().nextInt(8+enhancedmore) + 1;
 
                 for (int i = 0; i < number; ++i) {
                     which = mobitem_set.getRandom().nextInt(100) + 1;
@@ -213,7 +214,7 @@ public class set_Item {
                         level = mobitem_set.getRandom().nextInt(4) + 1;
                         chest_en.enchant(Enchantments.ALL_DAMAGE_PROTECTION, level);
                     } else if (which >= 50) {
-                        level = mobitem_set.getRandom().nextInt(8) + 1;
+                        level = mobitem_set.getRandom().nextInt(4) + 1;
                         chest_en.enchant(Enchantments.UNBREAKING, level);
                     } else if (which >= 40) {
                         chest_en.enchant(Enchantments.MENDING, 1);
@@ -232,7 +233,7 @@ public class set_Item {
 
             TF = mobitem_set.getRandom().nextInt(3);
             if (TF == 0 && !legs_en.isEmpty()) {
-                number = mobitem_set.getRandom().nextInt(8) + 1;
+                number = mobitem_set.getRandom().nextInt(8+enhancedmore) + 1;
 
                 for (int i = 0; i < number; ++i) {
                     which = mobitem_set.getRandom().nextInt(100) + 1;
@@ -259,7 +260,7 @@ public class set_Item {
 
             TF = mobitem_set.getRandom().nextInt(3);
             if (TF == 0 && !feet_en.isEmpty()) {
-                number = mobitem_set.getRandom().nextInt(8) + 1;
+                number = mobitem_set.getRandom().nextInt(8+enhancedmore) + 1;
 
                 for (int i = 0; i < number; ++i) {
                     which = mobitem_set.getRandom().nextInt(100) + 1;

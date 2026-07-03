@@ -27,4 +27,6 @@ public class Item_registry {
             () -> new new_life(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> LOOT_BACK = ITEMS.register("lootback",
             () -> new lootback(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> NEWARMOR = ITEMS.register("newarmor",
+            () -> new new_armor(new Item.Properties().stacksTo(64)));
 }

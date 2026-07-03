@@ -19,6 +19,7 @@ public class tab{
             event.accept(Item_registry.LOOT_BACK.get());
             event.accept(Item_registry.MID_KIT.get());
             event.accept(Item_registry.BAND_AGE.get());
+            event.accept(Item_registry.NEWARMOR.get());
 
         }
     }
