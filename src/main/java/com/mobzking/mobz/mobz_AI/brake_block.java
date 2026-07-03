@@ -50,8 +50,8 @@ public class brake_block extends Goal {
             street_brake_time = 10;
         }
         //爆弾設置プログラム
-        Player bom_check =mob.level().getNearestPlayer(mob, 4);
-        Random = mob.getRandom().nextInt(200);
+        Player bom_check =mob.level().getNearestPlayer(mob, 2);
+        Random = mob.getRandom().nextInt(400);
         if(Random == 0){
             kamase = 1;
         }
