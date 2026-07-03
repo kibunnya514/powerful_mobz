@@ -14,7 +14,7 @@ public class player_debuff_process {
         Entity check_monster = event.getSource().getEntity();
         if(check_monster instanceof Monster){
             int Random = ((Monster) check_monster).getRandom().nextInt(10);
-            if(Random == 0){
+            if(Random == 0 && check_monster instanceof Player){
                 Player player = (Player) event.getEntity();
                 CompoundTag data = player.getPersistentData();
                 data.putInt("bleeding",8);
