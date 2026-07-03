@@ -9,8 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
-import static com.mobzking.Player.player_debuff_process.bleeding;
-
 public class CureItem extends Item {
     public CureItem(Properties properties) {
         super(properties);
@@ -32,7 +30,8 @@ public class CureItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
 
         if (!level.isClientSide && entity instanceof Player player) {
-            bleeding = 0;
+            var data = player.getPersistentData();
+            data.putInt("bleeding", 0);
         }stack.shrink(1);
         return stack;
     }

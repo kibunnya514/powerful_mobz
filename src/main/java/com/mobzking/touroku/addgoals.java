@@ -17,7 +17,7 @@ public class addgoals {
         Mob mobuireruyatu = event.getEntity();
         if (mobuireruyatu instanceof Monster) {
             mobuireruyatu.goalSelector.addGoal(6, new set_block(mobuireruyatu));
-            mobuireruyatu.goalSelector.addGoal(2, new chace(mobuireruyatu));
+            mobuireruyatu.goalSelector.addGoal(3, new chace(mobuireruyatu));
             mobuireruyatu.goalSelector.addGoal(8, new brake_block(mobuireruyatu));
             mobuireruyatu.goalSelector.addGoal(2, new skelton_chace(mobuireruyatu));
         }
