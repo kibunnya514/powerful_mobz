@@ -14,7 +14,7 @@ public class ore_newItem {
         String name = event.getName().toString();
         // 鉱石系だけ対象
         if (name.contains("ore")) {
-            int i = (int)(Math.random() * 500) + 1;
+            int i = (int)(Math.random() * 400) + 1;
             if (i == 1) {
                 LootPool pool = LootPool.lootPool()
                         .add(LootItem.lootTableItem(Item_registry.NEWLIFE.get()))

@@ -42,7 +42,7 @@ public class skelton_chace extends Goal {
             mob.getNavigation().stop();
         }
         //プレイヤーが超接近してきたら後ろにノックバックする
-        Player player_knocback = mob.level().getNearestPlayer(mob, 2);
+        Player player_knocback = mob.level().getNearestPlayer(mob, 4);
         if (player_knocback != null && cooldown <= 0){
             double dx = player_knocback.getX() - mob.getX();
             double dz = player_knocback.getZ() - mob.getZ();
