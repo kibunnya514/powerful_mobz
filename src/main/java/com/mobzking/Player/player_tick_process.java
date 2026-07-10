@@ -29,11 +29,9 @@ public class player_tick_process {
             data.putInt("bleeding", bleeding - 1);
             ServerLevel level = (ServerLevel) player.level();
             var rand = player.getRandom();
-
             double x = player.getX();
             double y = player.getY() + 1.0;
             double z = player.getZ();
-
             //（赤ダスト）
             for (int i = 0; i < 15; i++) {
                 double ox = (rand.nextDouble() - 0.5) * 0.6;

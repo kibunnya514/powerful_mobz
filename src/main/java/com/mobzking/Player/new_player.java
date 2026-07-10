@@ -25,6 +25,7 @@ public class new_player{
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         Player player = event.getEntity();
+        //体力とアーマー値引継ぎ
         var attr = player.getAttribute(Attributes.MAX_HEALTH);
         var attr2 = player.getAttribute(Attributes.ARMOR);
         int life_count = player.getPersistentData().getInt("newlife");
