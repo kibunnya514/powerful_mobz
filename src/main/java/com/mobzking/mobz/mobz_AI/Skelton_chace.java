@@ -1,20 +1,17 @@
 package com.mobzking.mobz.mobz_AI;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 
-public class skelton_chace extends Goal {
+public class Skelton_chace extends Goal {
     int bomb_cool = 0;
     int brake_time = 0;
     int street_brake_time = 0;
     private final Mob mob;
     private int cooldown = 0;
-        public skelton_chace(Mob mob) {
+        public Skelton_chace(Mob mob) {
         this.mob = mob;
     }
     @Override
@@ -34,12 +31,15 @@ public class skelton_chace extends Goal {
         //プレイヤー追いかけプログラム、１６マス内にプレイヤーが来たらストップ。
         Player look_player = mob.level().getNearestPlayer(mob, 256);
         Player ranaway_player = mob.level().getNearestPlayer(mob, 16);
+
         if(ranaway_player == null && look_player != null){
             if (mob.tickCount % 20 == 0) {
+            mob.setTarget(look_player);
             mob.getNavigation().moveTo(look_player, 1.2D);
         }
         }else{
             mob.getNavigation().stop();
+            mob.setTarget(look_player);
         }
         //プレイヤーが超接近してきたら後ろにノックバックする
         Player player_knocback = mob.level().getNearestPlayer(mob, 4);
