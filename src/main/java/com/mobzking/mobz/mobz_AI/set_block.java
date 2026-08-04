@@ -49,7 +49,6 @@ public class set_block extends Goal {
                 double player_y = player.getY();
                 if (Math.abs(mob_y - player_y) >= 2 && mob_y < player_y && player != null && time_jump <= 0) {
                     //縦積みのプログラム
-                    System.out.print("上破壊？");
                     Level level = mob.level();
                     BlockPos pos = mob.blockPosition().above(2);
                     level.destroyBlock(pos, false);
