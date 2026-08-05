@@ -14,9 +14,6 @@ import java.util.List;
 public class mob_level {
     @SubscribeEvent
     public static void mobchange(MobSpawnEvent.FinalizeSpawn event) {
-        LivingEntity skillcheck = event.getEntity();
-        var skills = skillcheck.getPersistentData();
-        List<String> skilllist = List.of("protect","sloly","c","d","e","f","g","h","i","j");
         double health = 25;
         double attack = 4;
         LivingEntity mob = event.getEntity();
@@ -26,15 +23,8 @@ public class mob_level {
         if(mob instanceof Monster){
             //ステータス変更
             double level = mob.getRandom().nextInt(15+(int)time_dificulity);
-            int skillnumber = skills.getInt("skill");
-            if(skillnumber < 10){
-                String skillname;
-                skillname = skilllist.get(skillnumber);
-                mob.setCustomName(Component.literal("LV" + (int) level + " " + mob.getName().getString() + " " + "/" + " " + skillname));
-            }else{
                 mob.setCustomName(Component.literal("LV" +(int)level + " " + mob.getName().getString()));
-            }
-            level = level * 0.1;
+            level = (level * 0.1) + 0.5;
             //HP
             mob.getAttribute(Attributes.MAX_HEALTH)
                     .setBaseValue(health*level);

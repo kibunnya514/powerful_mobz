@@ -15,7 +15,7 @@ public class protect {
             public static void onHurt(LivingHurtEvent event){
                 LivingEntity protectprocces = event.getEntity();
                 var skill = protectprocces.getPersistentData();
-                if(event.getEntity() instanceof Monster mob&& 0 == skill.getInt("skill")){
+                if(event.getEntity() instanceof Monster mob&& 0 == skill.getInt("skillnum")){
                     float damage = event.getAmount();
                     float exdamage = damage * 0.8F;
                     event.setAmount(exdamage);

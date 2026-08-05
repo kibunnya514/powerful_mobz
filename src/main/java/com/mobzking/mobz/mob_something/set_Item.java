@@ -22,11 +22,10 @@ public class set_Item {
             Level time_day = mobitem_set.level();
             if(!(mobitem_set instanceof Monster)) return;
         //スキル抽選、１０％で今のところ１０種類のスキルがあったりなかったり
-        int skillcheck = mobitem_set.getRandom().nextInt(2);
-        CompoundTag newskill = mobitem_set.getPersistentData();
+        int skillcheck = mobitem_set.getRandom().nextInt(3);
+        var newskill = mobitem_set.getPersistentData();
         if(skillcheck < 10){
-            newskill.putInt("skill", skillcheck);
-            System.out.println(skillcheck);
+            newskill.putInt("skillnum", skillcheck);
         }
             int sokoage = 0;
             long day = time_day.getLevelData().getGameTime() / 24000L;
