@@ -41,6 +41,10 @@ public class near_player_debuff extends Goal {
                 MobEffectInstance effect = new MobEffectInstance(MobEffects.DARKNESS, 200, 1);
                 debuff_player.addEffect(effect);
             }
+            if(number == 3){
+                MobEffectInstance effect = new MobEffectInstance(MobEffects.WEAKNESS, 200, 1);
+                debuff_player.addEffect(effect);
+            }
         }
     }
 }
