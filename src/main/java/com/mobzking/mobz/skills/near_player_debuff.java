@@ -34,11 +34,11 @@ public class near_player_debuff extends Goal {
             var sloly = entity.getPersistentData();
             int number = sloly.getInt("skillnum");
             if (number == 1) {
-                MobEffectInstance effect = new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 1);
+                MobEffectInstance effect = new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1);
                 debuff_player.addEffect(effect);
             }
             if(number == 2){
-                MobEffectInstance effect = new MobEffectInstance(MobEffects.DARKNESS, 200, 1);
+                MobEffectInstance effect = new MobEffectInstance(MobEffects.DARKNESS, 60, 1);
                 debuff_player.addEffect(effect);
             }
         }
