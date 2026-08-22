@@ -21,9 +21,19 @@ public class mob_level {
         long time_dificulity =mobmob.getLevelData().getGameTime() / 24000L;
         long adddificulity = time_dificulity/25;
         if(mob instanceof Monster){
+            //スキル抽選、１０％で今のところ１０種類のスキルがあったりなかったり
+            int skillcheck = mob.getRandom().nextInt(4);
+            var newskill = mob.getPersistentData();
+            if(skillcheck < 10){
+                newskill.putInt("skillnum", skillcheck);
+            }
             //ステータス変更
             double level = mob.getRandom().nextInt(15+(int)time_dificulity);
-                mob.setCustomName(Component.literal("LV" +(int)level + " " + mob.getName().getString()));
+            if(skillcheck > 10) {
+                mob.setCustomName(Component.literal("LV" + (int) level + " " + mob.getName().getString()));
+            }else{
+                mob.setCustomName(Component.literal("★LV" + (int) level + " " + mob.getName().getString()));
+            }
             level = (level * 0.1) + 0.5;
             //HP
             mob.getAttribute(Attributes.MAX_HEALTH)
