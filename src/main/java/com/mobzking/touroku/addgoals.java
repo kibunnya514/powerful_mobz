@@ -4,6 +4,7 @@ import com.mobzking.mobz.mobz_AI.brake_block;
 import com.mobzking.mobz.mobz_AI.Chace;
 import com.mobzking.mobz.mobz_AI.set_block;
 import com.mobzking.mobz.mobz_AI.Skelton_chace;
+import com.mobzking.mobz.skills.fire_and_buff;
 import com.mobzking.mobz.skills.near_player_debuff;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -23,6 +24,7 @@ public class addgoals {
             mobuireruyatu.goalSelector.addGoal(8, new brake_block(mobuireruyatu));
             mobuireruyatu.goalSelector.addGoal(5, new Skelton_chace(mobuireruyatu));
             mobuireruyatu.goalSelector.addGoal(5, new near_player_debuff((PathfinderMob) mobuireruyatu));
+            mobuireruyatu.goalSelector.addGoal(5,new fire_and_buff((PathfinderMob) mobuireruyatu));
         }
     }
 }

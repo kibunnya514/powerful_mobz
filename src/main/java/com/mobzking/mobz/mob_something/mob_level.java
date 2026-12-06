@@ -22,17 +22,50 @@ public class mob_level {
         long adddificulity = time_dificulity/25;
         if(mob instanceof Monster){
             //スキル抽選、１０％で今のところ１０種類のスキルがあったりなかったり
-            int skillcheck = mob.getRandom().nextInt(4);
+            int skillcheck = mob.getRandom().nextInt(10);//確率調整
             var newskill = mob.getPersistentData();
             if(skillcheck < 10){
                 newskill.putInt("skillnum", skillcheck);
+            }else{
+                newskill.putInt("skillnum",100);
             }
             //ステータス変更
             double level = mob.getRandom().nextInt(15+(int)time_dificulity);
             if(skillcheck > 10) {
                 mob.setCustomName(Component.literal("LV" + (int) level + " " + mob.getName().getString()));
             }else{
-                mob.setCustomName(Component.literal("★LV" + (int) level + " " + mob.getName().getString()));
+                switch (skillcheck) {
+                    case 0:
+                        mob.setCustomName(Component.literal("[Protecter] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 1:
+                        mob.setCustomName(Component.literal("[Blinder] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 2:
+                        mob.setCustomName(Component.literal("[Binder] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 3:
+                        mob.setCustomName(Component.literal("[Weakener] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 4:
+                        mob.setCustomName(Component.literal("[Berserker] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 5:
+                        mob.setCustomName(Component.literal("[Stunner] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 6:
+                        mob.setCustomName(Component.literal("[Poisoner] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 7:
+                        mob.setCustomName(Component.literal("[regenerator] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 8:
+                        mob.setCustomName(Component.literal("[Martyr] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                    case 9:
+                        mob.setCustomName(Component.literal("[Caster] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        break;
+                }
             }
             level = (level * 0.1) + 0.5;
             //HP

@@ -35,7 +35,7 @@ public class Chace extends Goal {
                 double player_x = player.getX();
                 double player_y = player.getY();
                 double player_z = player.getZ();
-                if (mob.getTarget() != null) {
+                if (mob.getTarget() == null) {
                     mob.setTarget(player);
                 }
                 mob.getMoveControl().setWantedPosition(player_x, player_y, player_z, 1.6);

@@ -18,7 +18,8 @@ public class near_player_debuff extends Goal {
     public boolean canUse() {
         LivingEntity entity = this.mob;
         var sloly = entity.getPersistentData();
-        if (sloly.getInt("skillnum") <= 2 && sloly.getInt("skillnum") == 0) {
+        int check = sloly.getInt("skillnum");
+        if (check == 1 || check == 2 || check == 3) {
             return true;
         } else {
             return false;
@@ -41,7 +42,7 @@ public class near_player_debuff extends Goal {
                 debuff_player.addEffect(effect);
             }
             if(number == 3){
-                MobEffectInstance effect = new MobEffectInstance(MobEffects.WEAKNESS, 200, 1);
+                MobEffectInstance effect = new MobEffectInstance(MobEffects.WEAKNESS, 200, 0);
                 debuff_player.addEffect(effect);
             }
         }
