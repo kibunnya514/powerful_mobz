@@ -63,7 +63,7 @@ public class mob_level {
                         mob.setCustomName(Component.literal("[Martyr] " + "LV" + (int) level + " " + mob.getName().getString()));
                         break;
                     case 9:
-                        mob.setCustomName(Component.literal("[Caster] " + "LV" + (int) level + " " + mob.getName().getString()));
+                        mob.setCustomName(Component.literal("[Witherer] " + "LV" + (int) level + " " + mob.getName().getString()));
                         break;
                 }
             }

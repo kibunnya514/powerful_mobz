@@ -22,6 +22,9 @@ public class attack_debuff {
             }else if(check.getInt("skillnum") == 6){
                 int random = ((Monster) attacker).getRandom().nextInt(200)+101;
                 player.addEffect(new MobEffectInstance(MobEffects.POISON, random, 0));
+            }else if(check.getInt("skillnum") == 9){
+                int random = ((Monster) attacker).getRandom().nextInt(200)+101;
+                player.addEffect(new MobEffectInstance(MobEffects.WITHER, random, 0));
             }
         }
     }
