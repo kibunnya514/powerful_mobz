@@ -22,7 +22,7 @@ public class mob_level {
         long adddificulity = time_dificulity/25;
         if(mob instanceof Monster){
             //スキル抽選、１０％で今のところ１０種類のスキルがあったりなかったり
-            int skillcheck = mob.getRandom().nextInt(10);//確率調整
+            int skillcheck = mob.getRandom().nextInt(100);//確率調整
             var newskill = mob.getPersistentData();
             if(skillcheck < 10){
                 newskill.putInt("skillnum", skillcheck);

@@ -7,6 +7,7 @@ import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class brake_block extends Goal {
     int bomb_cool = 0;
@@ -45,13 +46,22 @@ public class brake_block extends Goal {
             Level level = mob.level();
             BlockPos front = mob.blockPosition().relative(mob.getDirection());
             BlockPos frontTop = front.above(1);
+            BlockPos frontmore = front.above(2);
+            BlockPos frontmost = front.above(4);
+            BlockState state1 = level.getBlockState(frontmore);
+            BlockState state2 = level.getBlockState(frontmost);
+            BlockState state3 = level.getBlockState(front);
+            BlockState state4 = level.getBlockState(frontTop);
+            if(state1.isAir() && state2.isAir() && !(state3.isAir()) && !(state4.isAir())){
+                mob.getJumpControl().jump();
+            }
             level.destroyBlock(front, false);
             level.destroyBlock(frontTop, false);
             street_brake_time = 10;
         }
         //爆弾設置プログラム
         Player bom_check =mob.level().getNearestPlayer(mob, 2);
-        Random = mob.getRandom().nextInt(400);
+        Random = mob.getRandom().nextInt(800);
         if(Random == 0){
             kamase = 1;
         }
