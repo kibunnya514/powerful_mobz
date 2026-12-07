@@ -16,7 +16,8 @@ public class regenerator {
         if (entity.level().isClientSide() || !(entity instanceof Monster mob)) {
             return;
         }
-        if(mob.tickCount % 20 == 0)
+        var persition = entity.getPersistentData();
+        if(mob.tickCount % 20 == 0 && persition.getInt("skillnum") == 7 )
         mob.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20, 0));
     }
 }
