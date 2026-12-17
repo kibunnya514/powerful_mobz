@@ -34,31 +34,37 @@ public class brake_block extends Goal {
     public void tick(){
         //下一行ティックの重複なくす用
         if (mob.level().isClientSide()) return;
+        Level level = mob.level();
+        BlockPos front = mob.blockPosition().relative(mob.getDirection());
+        BlockPos frontTop = front.above(1);
+        BlockPos frontmore = front.above(2);
+        BlockPos frontmost = front.above(4);
+        BlockState state0 = level.getBlockState(front);
+        BlockState state1 = level.getBlockState(frontmore);
+        BlockState state2 = level.getBlockState(frontmost);
+        BlockState state3 = level.getBlockState(front);
+        BlockState state4 = level.getBlockState(frontTop);
         Player player = mob.level().getNearestPlayer(mob, 256);
         double mob_y = mob.getY();
         double player_y = player.getY();
-        if((mob_y-2) >= player_y){
-            Level level = mob.level();
-            BlockPos pos = mob.blockPosition().below();
-            level.destroyBlock(pos, false);
-        }
         if(street_brake_time == 0){
-            Level level = mob.level();
-            BlockPos front = mob.blockPosition().relative(mob.getDirection());
-            BlockPos frontTop = front.above(1);
-            BlockPos frontmore = front.above(2);
-            BlockPos frontmost = front.above(4);
-            BlockState state1 = level.getBlockState(frontmore);
-            BlockState state2 = level.getBlockState(frontmost);
-            BlockState state3 = level.getBlockState(front);
-            BlockState state4 = level.getBlockState(frontTop);
+
             if(state1.isAir() && state2.isAir() && !(state3.isAir()) && !(state4.isAir())){
+                mob.getJumpControl().jump();
+            }
+            if(!(state0.isAir())){
                 mob.getJumpControl().jump();
             }
             level.destroyBlock(front, false);
             level.destroyBlock(frontTop, false);
             street_brake_time = 10;
         }
+        if((mob_y-2) >= player_y){
+             level = mob.level();
+            BlockPos pos = mob.blockPosition().below();
+            level.destroyBlock(pos, false);
+        }
+
         //爆弾設置プログラム
         Player bom_check =mob.level().getNearestPlayer(mob, 2);
         Random = mob.getRandom().nextInt(800);
@@ -67,7 +73,7 @@ public class brake_block extends Goal {
         }
         if(bom_check != null && bomb_cool <= 0 && kamase == 1){
         //TNT設置プログラムを書く
-            Level level = mob.level();
+            level = mob.level();
             BlockPos pos = mob.blockPosition().above(1);
             PrimedTnt tnt = new PrimedTnt(level, pos.getX(), pos.getY(), pos.getZ(), null);
             level.addFreshEntity(tnt);

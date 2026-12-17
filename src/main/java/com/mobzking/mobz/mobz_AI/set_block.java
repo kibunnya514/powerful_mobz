@@ -41,10 +41,6 @@ public class set_block extends Goal {
                     mob instanceof Vindicator ||
                     mob instanceof Drowned) {
                 //モブの見てくる方向をプレイヤーに固定
-                mob.getLookControl().setLookAt(player, 30.0F, 30.0F);
-                double dx = player.getX() - mob.getX();
-                double dz = player.getZ() - mob.getZ();
-                mob.setYRot((float) (Math.atan2(dz, dx) * (180 / Math.PI)) - 90);
                 double mob_y = mob.getY();
                 double player_y = player.getY();
                 if (Math.abs(mob_y - player_y) >= 2 && mob_y < player_y && player != null && time_jump <= 0) {
@@ -52,15 +48,11 @@ public class set_block extends Goal {
                     Level level = mob.level();
                     BlockPos pos = mob.blockPosition().above(2);
                     level.destroyBlock(pos, false);
-                    mob.setDeltaMovement(
-                            mob.getDeltaMovement().x,
-                            0.4,
-                            mob.getDeltaMovement().z
-                    );
+                    mob.getJumpControl().jump();
                     BlockPos posion = mob.blockPosition().below();
                     if (mob.level().getBlockState(mob.blockPosition().below()).isAir()||mob.level().getBlockState(mob.blockPosition().below()).is(Blocks.LAVA)) {
                         mob.level().setBlock(posion, Blocks.COBBLESTONE.defaultBlockState(), 3);
-                        time_jump = 10;
+                        time_jump = 20;
                     }
                 } else if (mob_y <= player_y) {
                     //橋を架けるプログラム
