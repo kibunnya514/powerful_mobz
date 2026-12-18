@@ -45,6 +45,7 @@ public class brake_block extends Goal {
         BlockState state3 = level.getBlockState(front);
         BlockState state4 = level.getBlockState(frontTop);
         Player player = mob.level().getNearestPlayer(mob, 256);
+        Player downbreak = mob.level().getNearestPlayer(mob,1);
         double mob_y = mob.getY();
         double player_y = player.getY();
         if(street_brake_time == 0){
@@ -59,8 +60,12 @@ public class brake_block extends Goal {
             level.destroyBlock(frontTop, false);
             street_brake_time = 10;
         }
-        if((mob_y-2) >= player_y){
-             level = mob.level();
+        if((mob_y-3) >= player_y){
+            level = mob.level();
+            BlockPos pos = mob.blockPosition().below();
+            level.destroyBlock(pos, false);
+        }else if((mob_y-1) >= player_y && downbreak != null ){
+            level = mob.level();
             BlockPos pos = mob.blockPosition().below();
             level.destroyBlock(pos, false);
         }

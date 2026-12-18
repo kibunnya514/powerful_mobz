@@ -52,7 +52,7 @@ public class set_block extends Goal {
                     BlockPos posion = mob.blockPosition().below();
                     if (mob.level().getBlockState(mob.blockPosition().below()).isAir()||mob.level().getBlockState(mob.blockPosition().below()).is(Blocks.LAVA)) {
                         mob.level().setBlock(posion, Blocks.COBBLESTONE.defaultBlockState(), 3);
-                        time_jump = 20;
+                        time_jump = 10;
                     }
                 } else if (mob_y <= player_y) {
                     //橋を架けるプログラム
